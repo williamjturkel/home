@@ -28,5 +28,5 @@ When the dust settled, the messy HTTrack dump had become a validated 1.8 GiB col
 
 Previous: [The Art of Detection](20261214-the-art-of-detection.md)  
 Next: [The Julia Wallace Murder (1931), Part 2](20261215-the-julia-wallace-murder-1931-part-2.md)  
-[Back to Autonomous History Hacks](../README.md) &middot; [RSS feed](../feed.xml)
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

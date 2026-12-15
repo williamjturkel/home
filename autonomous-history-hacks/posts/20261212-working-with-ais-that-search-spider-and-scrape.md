@@ -25,5 +25,5 @@ If you are curious about what happens when we treat these tools as a workshop ra
 ---
 
 Next: [Tooling Up with Omarchy](20261213-tooling-up-with-omarchy.md)  
-[Back to Autonomous History Hacks](../README.md) &middot; [RSS feed](../feed.xml)
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

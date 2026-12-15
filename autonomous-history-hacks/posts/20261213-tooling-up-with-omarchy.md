@@ -26,5 +26,5 @@ Peace of mind is a nice side effect, of course, but the real payoff is freedom t
 
 Previous: [Working with AIs That Search, Spider and Scrape](20261212-working-with-ais-that-search-spider-and-scrape.md)  
 Next: [The Art of Detection](20261214-the-art-of-detection.md)  
-[Back to Autonomous History Hacks](../README.md) &middot; [RSS feed](../feed.xml)
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

@@ -311,7 +311,8 @@ def render_nav_block(older: Post | None, newer: Post | None) -> str:
     if newer:
         lines.append(f"Next: [{newer.title}]({newer.filename})  ")
     lines.append(
-        f"[Back to {SECTION_TITLE}](../README.md) &middot; [RSS feed](../feed.xml)"
+        f"[Back to {SECTION_TITLE}](../README.md) &middot; "
+        f"[Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)"
     )
     lines.append(NAV_END)
     return "\n".join(lines) + "\n"

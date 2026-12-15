@@ -26,5 +26,5 @@ It is an ambitious kind of course to run, and part of the fun will be finding ou
 
 Previous: [Tooling Up with Omarchy](20261213-tooling-up-with-omarchy.md)  
 Next: [The Julia Wallace Murder (1931), Part 1](20261215-the-julia-wallace-murder-1931-part-1.md)  
-[Back to Autonomous History Hacks](../README.md) &middot; [RSS feed](../feed.xml)
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->
