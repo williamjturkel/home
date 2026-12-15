@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Autonomous History Hacks: AI Methods for the Infinite Archive</title>
+    <link>https://williamjturkel.net/autonomous-history-hacks/</link>
+    <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
+    <description>AI methods for the infinite archive, by William J. Turkel.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
+
+    <item>
+      <title>The Julia Wallace Murder (1931), Part 2</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261215-the-julia-wallace-murder-1931-part-2.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261215-the-julia-wallace-murder-1931-part-2.html</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Detection</category>
+      <category>Julia Wallace</category>
+      <category>Skills</category>
+      <description>Building a zero-install, Chromebook-ready offline browser for the 803,542-word Julia Wallace collection with Gemini 4 Neon (high effort), and distilling the entire workflow into a reusable Agent Skill.</description>
+    </item>
+    <item>
+      <title>The Julia Wallace Murder (1931), Part 1</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261215-the-julia-wallace-murder-1931-part-1.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261215-the-julia-wallace-murder-1931-part-1.html</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Detection</category>
+      <category>Julia Wallace</category>
+      <description>Turning a messy HTTrack scrape of two Julia Wallace websites and 643 raw National Archives photographs into a clean, provenance-linked, 803,542-word digital source collection using Gemini 4 Neon (high effort).</description>
+    </item>
+    <item>
+      <title>The Art of Detection</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261214-the-art-of-detection.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261214-the-art-of-detection.html</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Detection</category>
+      <category>Pedagogy</category>
+      <description>Designing a one-semester upper-level course around a million-word source collection for an unsolved historical crime: deliberately much too large to read cover to cover, released progressively over the term, and rebuilt around a fresh case every year.</description>
+    </item>
+    <item>
+      <title>Tooling Up with Omarchy</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261213-tooling-up-with-omarchy.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261213-tooling-up-with-omarchy.html</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Linux</category>
+      <category>Omarchy</category>
+      <category>Workflow</category>
+      <description>Repurposing a 2013 ThinkPad X1 Carbon with Omarchy Linux gives me a fast, keyboard-driven command line where AI agents handle sysadmin chores, navigate Google Cloud, and keep the whole setup recoverable in about a minute.</description>
+    </item>
+    <item>
+      <title>Working with AIs That Search, Spider and Scrape</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261212-working-with-ais-that-search-spider-and-scrape.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261212-working-with-ais-that-search-spider-and-scrape.html</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Methodology</category>
+      <category>Pedagogy</category>
+      <description>Twenty-one years after my blog Digital History Hacks opened with &quot;Teaching Young Historians to Search, Spider and Scrape,&quot; the old premise about computers not understanding text has inverted. Welcome to Autonomous History Hacks.</description>
+    </item>
+  </channel>
+</rss>
