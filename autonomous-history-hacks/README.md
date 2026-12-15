@@ -14,8 +14,13 @@ Notes, workflows, code, and experiments in AI-assisted historical research, pick
 
 ### 2026
 
-* Dec 15 &middot; [The Julia Wallace Murder (1931), Part 2](posts/20261215-the-julia-wallace-murder-1931-part-2.md)
-* Dec 15 &middot; [The Julia Wallace Murder (1931), Part 1](posts/20261215-the-julia-wallace-murder-1931-part-1.md)
-* Dec 14 &middot; [The Art of Detection](posts/20261214-the-art-of-detection.md)
-* Dec 13 &middot; [Tooling Up with Omarchy](posts/20261213-tooling-up-with-omarchy.md)
-* Dec 12 &middot; [Working with AIs That Search, Spider and Scrape](posts/20261212-working-with-ais-that-search-spider-and-scrape.md)
+* Dec 15 &middot; **[The Julia Wallace Murder (1931), Part 2](posts/20261215-the-julia-wallace-murder-1931-part-2.md)**  
+  Building a zero-install, Chromebook-ready offline browser for the 803,542-word Julia Wallace collection with Gemini 4 Neon (high effort), and distilling the entire workflow into a reusable Agent Skill.
+* Dec 15 &middot; **[The Julia Wallace Murder (1931), Part 1](posts/20261215-the-julia-wallace-murder-1931-part-1.md)**  
+  Turning a messy HTTrack scrape of two Julia Wallace websites and 643 raw National Archives photographs into a clean, provenance-linked, 803,542-word digital source collection using Gemini 4 Neon (high effort).
+* Dec 14 &middot; **[The Art of Detection](posts/20261214-the-art-of-detection.md)**  
+  Designing a one-semester upper-level course around a million-word source collection for an unsolved historical crime: deliberately much too large to read cover to cover, released progressively over the term, and rebuilt around a fresh case every year.
+* Dec 13 &middot; **[Tooling Up with Omarchy](posts/20261213-tooling-up-with-omarchy.md)**  
+  Repurposing a 2013 ThinkPad X1 Carbon with Omarchy Linux gives me a fast, keyboard-driven command line where AI agents handle sysadmin chores, navigate Google Cloud, and keep the whole setup recoverable in about a minute.
+* Dec 12 &middot; **[Working with AIs That Search, Spider and Scrape](posts/20261212-working-with-ais-that-search-spider-and-scrape.md)**  
+  Twenty-one years after my blog Digital History Hacks opened with "Teaching Young Historians to Search, Spider and Scrape," the old premise about computers not understanding text has inverted. Welcome to Autonomous History Hacks.

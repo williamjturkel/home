@@ -366,9 +366,15 @@ def render_index(posts: list[Post]) -> str:
         if post.date.year != current_year:
             current_year = post.date.year
             lines.extend([f"### {current_year}", ""])
-        lines.append(
-            f"* {post.short_date} &middot; [{post.title}](posts/{post.filename})"
-        )
+        if post.summary:
+            lines.append(
+                f"* {post.short_date} &middot; **[{post.title}](posts/{post.filename})**  \n"
+                f"  {post.summary}"
+            )
+        else:
+            lines.append(
+                f"* {post.short_date} &middot; **[{post.title}](posts/{post.filename})**"
+            )
     lines.append("")
     return "\n".join(lines)
 
@@ -1061,8 +1067,9 @@ def build_preview_tree(
         idx_lines.append("_No posts or drafts yet._")
     else:
         for post in reversed(all_posts):
+            summary_tail = f" — {post.summary}" if post.summary else ""
             idx_lines.append(
-                f"* {post.short_date} ({post.source_kind}) &middot; [{post.title}](posts/{post.html_filename})"
+                f"* {post.short_date} ({post.source_kind}) &middot; **[{post.title}](posts/{post.html_filename})**{summary_tail}"
             )
     (out_dir / "index.html").write_text(
         wrap_preview_page(SECTION_TITLE, markdown_to_html("\n".join(idx_lines)), home_href="index.html"),
