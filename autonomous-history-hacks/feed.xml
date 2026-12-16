@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>The Hall-Mills Double Murder (1922), Part 1</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261216-the-hall-mills-double-murder-1922-part-1.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261216-the-hall-mills-double-murder-1922-part-1.html</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Detection</category>
+      <category>Hall-Mills</category>
+      <category>Skills</category>
+      <description>Testing whether Gemini 4 Neon (high effort) can handle archival reconnaissance and polite primary-source retrieval on its own for the 1922 Hall-Mills double murder, and packaging the workflow into a reusable primary-source-acquisition skill.</description>
+    </item>
     <item>
       <title>The Julia Wallace Murder (1931), Part 2</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261215-the-julia-wallace-murder-1931-part-2.html</link>

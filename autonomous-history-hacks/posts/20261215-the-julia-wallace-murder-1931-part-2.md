@@ -38,5 +38,6 @@ Because a skill is just plain Markdown backed up alongside my dotfiles and Googl
 ---
 
 Previous: [The Julia Wallace Murder (1931), Part 1](20261215-the-julia-wallace-murder-1931-part-1.md)  
+Next: [The Hall-Mills Double Murder (1922), Part 1](20261216-the-hall-mills-double-murder-1922-part-1.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->
