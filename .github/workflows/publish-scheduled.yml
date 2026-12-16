@@ -1,0 +1,47 @@
+name: Publish Scheduled AHH Posts
+
+on:
+  schedule:
+    # Daily at 13:00 UTC (8:00 AM EST / 9:00 AM EDT)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ahh-publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish-due:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAGES_PUBLISH_TOKEN || github.token }}
+          fetch-depth: 1
+
+      - name: Check publish token
+        env:
+          HAS_PAT: ${{ secrets.PAGES_PUBLISH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_PAT" != "true" ]; then
+            echo "::warning::PAGES_PUBLISH_TOKEN secret is not set; pushes with GITHUB_TOKEN will update main but will NOT trigger legacy GitHub Pages rebuilds."
+          fi
+
+      - name: Publish due scheduled posts
+        run: python3 autonomous-history-hacks/_tools/build_ahh.py publish-due
+
+      - name: Commit and push published posts
+        run: |
+          if [ -n "$(git status --porcelain autonomous-history-hacks/)" ]; then
+            git config user.name "William J. Turkel (Scheduled Publish)"
+            git config user.email "william.j.turkel@gmail.com"
+            git add autonomous-history-hacks/
+            git commit -m "Publish scheduled Autonomous History Hacks post(s)"
+            git push origin main
+          else
+            echo "No changes to commit."
+          fi

@@ -10,15 +10,21 @@ Draft bundle lifecycle (private, synced via Google Drive):
         selected/             # Only images actually used in post.md
         screenshots-archive/  # ALL screenshots ingested for this post (used + unused)
     drafts/staged/YYYYMMDD-<slug>/
-        post.md               # Timestamped on completion; stays private until launch
+        post.md               # Timestamped on completion; private archive of post + screenshots
         selected/
         screenshots-archive/
+    autonomous-history-hacks/_scheduled/YYYYMMDD-<slug>/
+        post.md               # Queued for automatic daily publish (ignored by GitHub Pages)
+        selected/             # Only images actually referenced by post.md
 
 Usage:
     python3 autonomous-history-hacks/_tools/build_ahh.py new "Post Title" --draft [--prefix 01] [--youtube ID] [--labels "AI, Archives"]
     python3 autonomous-history-hacks/_tools/build_ahh.py ingest-screenshots <inbox_dir> <draft_bundle> [--select a.png b.png]
     python3 autonomous-history-hacks/_tools/build_ahh.py select-screenshot <draft_bundle> <filename> [...]
     python3 autonomous-history-hacks/_tools/build_ahh.py stage <draft_bundle> [--date YYYY-MM-DD]
+    python3 autonomous-history-hacks/_tools/build_ahh.py schedule <draft_bundle> [--date YYYY-MM-DD]
+    python3 autonomous-history-hacks/_tools/build_ahh.py queue
+    python3 autonomous-history-hacks/_tools/build_ahh.py publish-due [--today YYYY-MM-DD]
     python3 autonomous-history-hacks/_tools/build_ahh.py preview [--port 4000] [--include-wip]
     python3 autonomous-history-hacks/_tools/build_ahh.py publish <draft_bundle_or_md> [--date YYYY-MM-DD]
     python3 autonomous-history-hacks/_tools/build_ahh.py publish-batch [drafts/staged]
@@ -46,6 +52,10 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None  # type: ignore[assignment]
 
 SITE_URL = "https://williamjturkel.net"
 SECTION_SLUG = "autonomous-history-hacks"
@@ -53,13 +63,33 @@ SECTION_TITLE = "Autonomous History Hacks"
 SECTION_SUBTITLE = "AI Methods for the Infinite Archive"
 AUTHOR_NAME = "William J. Turkel"
 AUTHOR_EMAIL = "william.j.turkel@gmail.com"
+TIMEZONE_NAME = "America/Toronto"
 TIMEZONE_OFFSET = dt.timezone(dt.timedelta(hours=-5))
+
+
+def local_tz() -> dt.tzinfo:
+    if ZoneInfo is not None:
+        try:
+            return ZoneInfo(TIMEZONE_NAME)
+        except Exception:
+            pass
+    return TIMEZONE_OFFSET
+
+
+def eastern_now() -> dt.datetime:
+    return dt.datetime.now(tz=local_tz())
+
+
+def eastern_today() -> dt.date:
+    return eastern_now().date()
+
 
 HERE = Path(__file__).resolve().parent
 SECTION_DIR = HERE.parent
 REPO_ROOT = SECTION_DIR.parent
 POSTS_DIR = SECTION_DIR / "posts"
 IMAGES_DIR = SECTION_DIR / "images"
+SCHEDULED_DIR = SECTION_DIR / "_scheduled"
 INDEX_FILE = SECTION_DIR / "README.md"
 FEED_FILE = SECTION_DIR / "feed.xml"
 SUBSCRIBE_FILE = HERE / "subscribe.md"
@@ -273,6 +303,61 @@ def load_posts() -> list[Post]:
     posts = [parse_post(path) for path in sorted(POSTS_DIR.glob("*.md"))]
     posts.sort(key=lambda p: (p.date, p.slug))
     return posts
+
+
+def load_scheduled() -> list[Post]:
+    if not SCHEDULED_DIR.is_dir():
+        return []
+    scheduled: list[Post] = []
+    for entry in sorted(SCHEDULED_DIR.iterdir()):
+        if entry.is_dir() and (entry / "post.md").exists():
+            scheduled.append(parse_bundle(entry, source_kind="scheduled"))
+    scheduled.sort(key=lambda p: (p.date, p.slug))
+    return scheduled
+
+
+def next_available_date(today: dt.date | None = None) -> dt.date:
+    candidate = today or eastern_today()
+    occupied = {p.date for p in load_posts()} | {p.date for p in load_scheduled()}
+    while candidate in occupied:
+        candidate += dt.timedelta(days=1)
+    return candidate
+
+
+def format_queue_report(
+    today: dt.date | None = None,
+    highlight: tuple[dt.date, str] | None = None,
+) -> str:
+    today = today or eastern_today()
+    published = load_posts()
+    scheduled = load_scheduled()
+
+    published_today = [p for p in published if p.date == today]
+    lines: list[str] = [f"Publication Queue (as of {today.strftime('%A, %B')} {today.day}, {today.year}):"]
+
+    if published_today:
+        for p in published_today:
+            marker = "  <-- just published" if highlight == (p.date, p.slug) else ""
+            lines.append(f"  {p.date.isoformat()} ({p.date.strftime('%a')})  [PUBLISHED TODAY]  {p.title}{marker}")
+    else:
+        lines.append(f"  {today.isoformat()} ({today.strftime('%a')})  [OPEN TODAY]")
+        if published:
+            latest = published[-1]
+            lines.append(
+                f"    (Latest live post: {latest.date.isoformat()} — {latest.title})"
+            )
+
+    if scheduled:
+        for p in scheduled:
+            tag = "DUE NOW" if p.date <= today else "SCHEDULED"
+            marker = "  <-- just added" if highlight == (p.date, p.slug) else ""
+            lines.append(f"  {p.date.isoformat()} ({p.date.strftime('%a')})  [{tag}]  {p.title}{marker}")
+    else:
+        lines.append("  (No future posts currently scheduled.)")
+
+    nxt = next_available_date(today)
+    lines.append(f"Next available date: {nxt.isoformat()} ({nxt.strftime('%A, %B')} {nxt.day}, {nxt.year})")
+    return "\n".join(lines)
 
 
 def validate_posts(posts: list[Post]) -> list[str]:
@@ -581,18 +666,23 @@ def cmd_select_screenshot(args: argparse.Namespace) -> int:
     return rc
 
 
-def cmd_stage(args: argparse.Namespace) -> int:
-    bundle = Path(args.bundle).expanduser().resolve()
+def find_local_image_targets(text: str) -> list[str]:
+    targets: list[str] = []
+    for target in re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text):
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        clean = target.split("#", 1)[0].split("?", 1)[0]
+        if Path(clean).suffix.lower() in IMAGE_EXTS and target not in targets:
+            targets.append(target)
+    return targets
+
+
+def stage_bundle(bundle: Path, stage_date: dt.date, staged_root: Path) -> Path:
+    bundle = bundle.expanduser().resolve()
     post_path = bundle / "post.md"
     if not post_path.exists():
-        print(f"Error: draft bundle missing post.md: {bundle}", file=sys.stderr)
-        return 1
+        raise FileNotFoundError(f"draft bundle missing post.md: {bundle}")
 
-    stage_date = (
-        dt.datetime.strptime(args.date, "%Y-%m-%d").date()
-        if args.date
-        else dt.date.today()
-    )
     raw_name = bundle.name
     bm = BUNDLE_DATE_RE.match(raw_name)
     if bm:
@@ -613,9 +703,7 @@ def cmd_stage(args: argparse.Namespace) -> int:
 
     # Verify every local image referenced in post.md exists inside the bundle
     missing_imgs: list[str] = []
-    for is_img, _alt, target in MD_LINK_RE.findall(text):
-        if not is_img or target.startswith(("http://", "https://")):
-            continue
+    for target in find_local_image_targets(text):
         resolved = (bundle / target).resolve()
         if resolved.exists():
             # If author referenced screenshots-archive/<file> directly, copy into selected/
@@ -628,22 +716,37 @@ def cmd_stage(args: argparse.Namespace) -> int:
             missing_imgs.append(target)
 
     if missing_imgs:
-        for img in missing_imgs:
-            print(f"ERROR: referenced image not found in bundle: {img}", file=sys.stderr)
-        return 1
+        raise FileNotFoundError(
+            "referenced image(s) not found in bundle: " + ", ".join(missing_imgs)
+        )
 
     post_path.write_text(text, encoding="utf-8")
 
-    staged_root = Path(args.staged_dir).expanduser().resolve()
+    staged_root = staged_root.expanduser().resolve()
     staged_root.mkdir(parents=True, exist_ok=True)
     dest = staged_root / f"{stage_date.strftime('%Y%m%d')}-{slug}"
     if dest.resolve() != bundle:
         if dest.exists():
-            print(f"Error: staged target already exists: {dest}", file=sys.stderr)
-            return 1
+            raise FileExistsError(f"staged target already exists: {dest}")
         shutil.move(str(bundle), str(dest))
 
     # Validate parsed fields
+    parse_bundle(dest, source_kind="staged")
+    return dest
+
+
+def cmd_stage(args: argparse.Namespace) -> int:
+    stage_date = (
+        dt.datetime.strptime(args.date, "%Y-%m-%d").date()
+        if args.date
+        else eastern_today()
+    )
+    try:
+        dest = stage_bundle(Path(args.bundle), stage_date, Path(args.staged_dir))
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
     parsed = parse_bundle(dest, source_kind="staged")
     print(f"Staged (private): {dest}")
     print(f"  Title:     {parsed.title}")
@@ -651,6 +754,127 @@ def cmd_stage(args: argparse.Namespace) -> int:
     print(f"  Selected:  {len([p for p in (dest / 'selected').iterdir() if p.is_file()])} image(s)")
     print(f"  Archived:  {len([p for p in (dest / 'screenshots-archive').iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS])} screenshot(s)")
     print("Next: back up to Google Drive with `./sync_drafts.sh push` (stays off public GitHub until launch).")
+    return 0
+
+
+def cmd_queue(args: argparse.Namespace) -> int:
+    today = (
+        dt.datetime.strptime(args.today, "%Y-%m-%d").date()
+        if args.today
+        else eastern_today()
+    )
+    print(format_queue_report(today=today))
+    return 0
+
+
+def cmd_schedule(args: argparse.Namespace) -> int:
+    today = (
+        dt.datetime.strptime(args.today, "%Y-%m-%d").date()
+        if args.today
+        else eastern_today()
+    )
+    target_date = (
+        dt.datetime.strptime(args.date, "%Y-%m-%d").date()
+        if args.date
+        else next_available_date(today)
+    )
+
+    try:
+        staged_dest = stage_bundle(Path(args.bundle), target_date, Path(args.staged_dir))
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    parsed = parse_bundle(staged_dest, source_kind="staged")
+
+    if target_date <= today:
+        try:
+            dest_path = publish_one(staged_dest)
+        except Exception as exc:
+            print(f"ERROR publishing {staged_dest.name}: {exc}", file=sys.stderr)
+            return 1
+        rc = cmd_build(args)
+        if rc != 0:
+            return rc
+        rc = cmd_check(args)
+        if rc != 0:
+            return rc
+        print(f"\nPublished immediately for {target_date.isoformat()} ({parsed.display_date}): {dest_path}")
+        print()
+        print(format_queue_report(today=today, highlight=(target_date, parsed.slug)))
+        return 0
+
+    # Future date: copy ONLY post.md + referenced selected/ images into _scheduled/
+    SCHEDULED_DIR.mkdir(parents=True, exist_ok=True)
+    sched_dest = SCHEDULED_DIR / staged_dest.name
+    if sched_dest.exists():
+        print(f"ERROR: scheduled target already exists: {sched_dest}", file=sys.stderr)
+        return 1
+    sched_dest.mkdir(parents=True, exist_ok=True)
+    post_text = (staged_dest / "post.md").read_text(encoding="utf-8")
+    (sched_dest / "post.md").write_text(post_text, encoding="utf-8")
+
+    copied_imgs: list[str] = []
+    for target in find_local_image_targets(post_text):
+        src_img = (staged_dest / target).resolve()
+        if not (src_img.exists() and src_img.is_file()):
+            shutil.rmtree(sched_dest, ignore_errors=True)
+            print(f"ERROR: referenced image missing: {target}", file=sys.stderr)
+            return 1
+        dst_img = sched_dest / target
+        dst_img.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_img, dst_img)
+        copied_imgs.append(target)
+
+    # Validate scheduled bundle parses cleanly
+    parse_bundle(sched_dest, source_kind="scheduled")
+    print(f"Staged archive: {staged_dest}")
+    print(f"Scheduled for {target_date.isoformat()} ({parsed.display_date}): {sched_dest}")
+    if copied_imgs:
+        print(f"  Bundled {len(copied_imgs)} selected image(s) (raw screenshots-archive stays private).")
+    print()
+    print(format_queue_report(today=today, highlight=(target_date, parsed.slug)))
+    return 0
+
+
+def cmd_publish_due(args: argparse.Namespace) -> int:
+    today = (
+        dt.datetime.strptime(args.today, "%Y-%m-%d").date()
+        if args.today
+        else eastern_today()
+    )
+    scheduled = load_scheduled()
+    due = [p for p in scheduled if p.date <= today]
+    if not due:
+        print(f"No scheduled posts due on {today.isoformat()}.")
+        if scheduled:
+            print()
+            print(format_queue_report(today=today))
+        return 0
+
+    published_paths: list[Path] = []
+    for post in due:
+        bundle_dir = post.path.parent
+        try:
+            dest_path = publish_one(bundle_dir)
+        except Exception as exc:
+            print(f"ERROR publishing scheduled bundle {bundle_dir.name}: {exc}", file=sys.stderr)
+            return 1
+        published_paths.append(dest_path)
+        shutil.rmtree(bundle_dir)
+
+    rc = cmd_build(args)
+    if rc != 0:
+        return rc
+    rc = cmd_check(args)
+    if rc != 0:
+        return rc
+
+    print(f"\nAuto-published {len(published_paths)} due post(s) for {today.isoformat()}:")
+    for p in published_paths:
+        print(f"  - {p.name}")
+    print()
+    print(format_queue_report(today=today))
     return 0
 
 
@@ -700,9 +924,7 @@ def publish_one(draft_target: Path, override_date: str | None = None) -> Path:
 
     # Copy ONLY images actually referenced by post.md into public images/
     copied_images: list[str] = []
-    for is_img, _alt, target in MD_LINK_RE.findall(raw):
-        if not is_img or target.startswith(("http://", "https://")):
-            continue
+    for target in find_local_image_targets(raw):
         src_img = (draft_path.parent / target).resolve()
         if not (src_img.exists() and src_img.is_file()):
             raise FileNotFoundError(f"Referenced image not found: {target} (expected {src_img})")
@@ -802,6 +1024,7 @@ main {
   vertical-align: middle;
 }
 .badge-staged { background: #fff8c5; color: #7d4e00; border: 1px solid #d4a72c; }
+.badge-scheduled { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff; }
 .badge-wip { background: #ffebe9; color: #cf222e; border: 1px solid #ff8182; }
 .badge-published { background: #dafbe1; color: #116329; border: 1px solid #4ac26b; }
 h1 { font-size: 1.9rem; line-height: 1.25; margin-top: 1rem; border-bottom: 1px solid #eaecef; padding-bottom: 0.35rem; }
@@ -1013,11 +1236,22 @@ def build_preview_tree(
     posts_out.mkdir(parents=True, exist_ok=True)
     assets_out.mkdir(parents=True, exist_ok=True)
 
-    all_posts: list[Post] = list(load_posts())
+    seen_keys: set[tuple[dt.date, str]] = set()
+    all_posts: list[Post] = []
+    for p in load_posts():
+        seen_keys.add((p.date, p.slug))
+        all_posts.append(p)
+    for p in load_scheduled():
+        if (p.date, p.slug) not in seen_keys:
+            seen_keys.add((p.date, p.slug))
+            all_posts.append(p)
     if staged_dir.is_dir():
         for b in sorted(staged_dir.iterdir()):
             if b.is_dir() and (b / "post.md").exists():
-                all_posts.append(parse_bundle(b, source_kind="staged"))
+                p = parse_bundle(b, source_kind="staged")
+                if (p.date, p.slug) not in seen_keys:
+                    seen_keys.add((p.date, p.slug))
+                    all_posts.append(p)
     if include_wip and wip_dir.is_dir():
         for b in sorted(wip_dir.iterdir()):
             if b.is_dir() and (b / "post.md").exists():
@@ -1028,9 +1262,7 @@ def build_preview_tree(
     for idx, post in enumerate(all_posts):
         md = post.body_markdown
         # Copy any referenced local images into preview assets/
-        for is_img, _alt, target in MD_LINK_RE.findall(md):
-            if not is_img or target.startswith(("http://", "https://")):
-                continue
+        for target in find_local_image_targets(md):
             src = (post.path.parent / target).resolve()
             if src.exists() and src.is_file():
                 asset_name = f"{post.date.strftime('%Y%m%d')}-{post.slug}-{src.name}"
@@ -1304,6 +1536,27 @@ def main(argv: list[str] | None = None) -> int:
     p_stage.add_argument("--date", help="Completion date YYYY-MM-DD (default: today)")
     p_stage.add_argument("--staged-dir", default=str(DEFAULT_STAGED_DIR), help="Staged directory")
 
+    p_sched = sub.add_parser(
+        "schedule",
+        help="Stage and schedule a finished post for the next available day (publishes immediately if today is open)",
+    )
+    p_sched.add_argument("bundle", help="Path to WIP or staged draft bundle directory")
+    p_sched.add_argument("--date", help="Override target publish date YYYY-MM-DD (default: next available date)")
+    p_sched.add_argument("--today", help="Override today's date YYYY-MM-DD (for testing)")
+    p_sched.add_argument("--staged-dir", default=str(DEFAULT_STAGED_DIR), help="Staged archive directory")
+
+    p_queue = sub.add_parser(
+        "queue",
+        help="Show today's publishing status, all scheduled posts, and the next available date",
+    )
+    p_queue.add_argument("--today", help="Override today's date YYYY-MM-DD (for testing)")
+
+    p_due = sub.add_parser(
+        "publish-due",
+        help="Publish any posts in _scheduled/ whose date is today or earlier (used by daily GitHub Action)",
+    )
+    p_due.add_argument("--today", help="Override today's date YYYY-MM-DD (for testing)")
+
     p_prev = sub.add_parser(
         "preview",
         help="Preview published + staged (and optionally wip) posts locally in a browser",
@@ -1349,6 +1602,9 @@ def main(argv: list[str] | None = None) -> int:
         "ingest-screenshots": cmd_ingest_screenshots,
         "select-screenshot": cmd_select_screenshot,
         "stage": cmd_stage,
+        "schedule": cmd_schedule,
+        "queue": cmd_queue,
+        "publish-due": cmd_publish_due,
         "preview": cmd_preview,
         "publish": cmd_publish,
         "publish-batch": cmd_publish_batch,
