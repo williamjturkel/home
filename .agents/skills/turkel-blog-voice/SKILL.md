@@ -55,6 +55,9 @@ Write like William J. Turkel blogging in *Digital History Hacks* (2005–2008): 
 5. **Open-notebook honesty:**
    * Write in first person (`I`, `we`). Share real work-in-progress, half-formed tools, dead ends, and actual commands/workflows.
 
+6. **Visual interest over walls of terminal text:**
+   * Prefer engaging, readable visuals: historical photographs, maps, diagrams, browser explorer split views, and highlighted verification views (thumbnailed and clickable to full size). Avoid embedding plain dark walls of terminal output unless the terminal interface itself is the visual point (such as keyboard link hints).
+
 ---
 
 ## Hard Anti-Patterns (Never Do These)
