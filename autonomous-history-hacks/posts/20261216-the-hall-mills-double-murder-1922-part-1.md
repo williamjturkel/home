@@ -28,5 +28,6 @@ At that point, without having written any code or manually saved any sources, I 
 ---
 
 Previous: [The Julia Wallace Murder (1931), Part 2](20261215-the-julia-wallace-murder-1931-part-2.md)  
+Next: [The Hall-Mills Double Murder (1922), Part 2](20261217-the-hall-mills-double-murder-1922-part-2.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

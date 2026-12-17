@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 17 &middot; **[The Hall-Mills Double Murder (1922), Part 2](posts/20261217-the-hall-mills-double-murder-1922-part-2.md)**  
+  Testing the reusable historical-archive-builder skill on the 1922 Hall-Mills collection with Gemini 4 Neon (high effort), turning 5.15 GiB of heterogeneous scans, newspapers, and 1969 radio broadcasts into a verified 986,451-word offline student collection.
 * Dec 16 &middot; **[The Hall-Mills Double Murder (1922), Part 1](posts/20261216-the-hall-mills-double-murder-1922-part-1.md)**  
   Testing whether Gemini 4 Neon (high effort) can handle archival reconnaissance and polite primary-source retrieval on its own for the 1922 Hall-Mills double murder, and packaging the workflow into a reusable primary-source-acquisition skill.
 * Dec 15 &middot; **[The Julia Wallace Murder (1931), Part 2](posts/20261215-the-julia-wallace-murder-1931-part-2.md)**  

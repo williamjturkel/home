@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>The Hall-Mills Double Murder (1922), Part 2</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261217-the-hall-mills-double-murder-1922-part-2.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261217-the-hall-mills-double-murder-1922-part-2.html</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Detection</category>
+      <category>Hall-Mills</category>
+      <category>Skills</category>
+      <description>Testing the reusable historical-archive-builder skill on the 1922 Hall-Mills collection with Gemini 4 Neon (high effort), turning 5.15 GiB of heterogeneous scans, newspapers, and 1969 radio broadcasts into a verified 986,451-word offline student collection.</description>
+    </item>
     <item>
       <title>The Hall-Mills Double Murder (1922), Part 1</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261216-the-hall-mills-double-murder-1922-part-1.html</link>
