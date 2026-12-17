@@ -2,8 +2,10 @@ name: Publish Scheduled AHH Posts
 
 on:
   schedule:
-    # Daily at 13:00 UTC (8:00 AM EST / 9:00 AM EDT)
-    - cron: '0 13 * * *'
+    # Off-peak minutes avoid GitHub Actions :00 top-of-hour cron congestion.
+    # Primary: 12:17 UTC (7:17 AM EST / 8:17 AM EDT); idempotent backup: 14:43 UTC.
+    - cron: '17 12 * * *'
+    - cron: '43 14 * * *'
   workflow_dispatch:
 
 permissions:
