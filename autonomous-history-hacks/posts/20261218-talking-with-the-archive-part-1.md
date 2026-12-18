@@ -18,3 +18,10 @@ To make those tools feel native to lighter models without brittle shell escaping
 That auto-discovery immediately revealed a subtle trap. If one MCP server exposes both 1922 New Jersey and 1931 Liverpool at the same time, an unconstrained search across multiple collections would mix unrelated cases together and turn every answer into historical soup. Before I ran a single real query, I had Gemini harden single-archive isolation in both code and skill instructions. Whenever more than one collection is configured, every tool schema dynamically requires an explicit `archive` slug from a strict enum. Any call that omits the selector, tries wildcards like `all` or `*`, or passes a comma-separated list is hard-rejected at runtime, and every response stamps `"queried_archive"` right at the top so you can see at a glance which case answered.
 
 With the MCP server registered and locked down, I was ready to switch from Gemini 4 Neon down to a much lighter model (**Gemini 4 Hydrogen, low effort**) and start interrogating the sources.
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [The Hall-Mills Double Murder (1922), Part 2](20261217-the-hall-mills-double-murder-1922-part-2.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->

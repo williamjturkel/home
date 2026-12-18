@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 18 &middot; **[Talking with the Archive, Part 1](posts/20261218-talking-with-the-archive-part-1.md)**  
+  Building historical-archive-query with Gemini 4 Neon (high effort): a zero-dependency SQLite FTS5 tool suite and MCP server that lets lightweight models hold strictly source-grounded conversations over million-word collections without ever conflating separate cases.
 * Dec 17 &middot; **[The Hall-Mills Double Murder (1922), Part 2](posts/20261217-the-hall-mills-double-murder-1922-part-2.md)**  
   Testing the reusable historical-archive-builder skill on the 1922 Hall-Mills collection with Gemini 4 Neon (high effort), turning 5.15 GiB of heterogeneous scans, newspapers, and 1969 radio broadcasts into a verified 986,451-word offline student collection.
 * Dec 16 &middot; **[The Hall-Mills Double Murder (1922), Part 1](posts/20261216-the-hall-mills-double-murder-1922-part-1.md)**  

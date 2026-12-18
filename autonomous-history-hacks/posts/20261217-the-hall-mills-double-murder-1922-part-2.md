@@ -26,5 +26,6 @@ The verified collection came out to **1,301 primary items, 986,451 searchable wo
 ---
 
 Previous: [The Hall-Mills Double Murder (1922), Part 1](20261216-the-hall-mills-double-murder-1922-part-1.md)  
+Next: [Talking with the Archive, Part 1](20261218-talking-with-the-archive-part-1.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->
