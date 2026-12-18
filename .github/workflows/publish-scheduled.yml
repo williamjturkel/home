@@ -34,7 +34,10 @@ jobs:
           fi
 
       - name: Publish due scheduled posts
-        run: python3 autonomous-history-hacks/_tools/build_ahh.py publish-due
+        run: |
+          rm -f /tmp/ahh-published.txt
+          python3 autonomous-history-hacks/_tools/build_ahh.py publish-due \
+            --write-published-list /tmp/ahh-published.txt
 
       - name: Commit and push published posts
         run: |
@@ -47,3 +50,22 @@ jobs:
           else
             echo "No changes to commit."
           fi
+
+      - name: Notify Kit Every Post subscribers
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: |
+          if [ ! -s /tmp/ahh-published.txt ]; then
+            echo "No newly published posts to notify."
+            exit 0
+          fi
+          if [ -z "$KIT_API_KEY" ]; then
+            echo "::warning::KIT_API_KEY secret is not set; skipping Kit broadcast."
+            exit 0
+          fi
+          while IFS= read -r fname; do
+            [ -n "$fname" ] || continue
+            python3 autonomous-history-hacks/_tools/build_ahh.py kit-send \
+              --post "$fname" \
+              --delay-minutes 5
+          done < /tmp/ahh-published.txt

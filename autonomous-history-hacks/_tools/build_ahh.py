@@ -46,10 +46,14 @@ import email.utils
 import functools
 import html
 import http.server
+import json
+import os
 import re
 import shutil
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 try:
@@ -65,6 +69,9 @@ AUTHOR_NAME = "William J. Turkel"
 AUTHOR_EMAIL = "william.j.turkel@gmail.com"
 TIMEZONE_NAME = "America/Toronto"
 TIMEZONE_OFFSET = dt.timezone(dt.timedelta(hours=-5))
+KIT_API_BASE = "https://api.kit.com/v4"
+KIT_EVERY_POST_TAG = "Every Post"
+KIT_MONTHLY_DIGEST_TAG = "Monthly Digest"
 
 
 def local_tz() -> dt.tzinfo:
@@ -873,6 +880,9 @@ def cmd_publish_due(args: argparse.Namespace) -> int:
     print(f"\nAuto-published {len(published_paths)} due post(s) for {today.isoformat()}:")
     for p in published_paths:
         print(f"  - {p.name}")
+    if getattr(args, "write_published_list", None):
+        list_path = Path(args.write_published_list).expanduser()
+        list_path.write_text("\n".join(p.name for p in published_paths) + "\n", encoding="utf-8")
     print()
     print(format_queue_report(today=today))
     return 0
@@ -1492,6 +1502,246 @@ def cmd_digest(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------- Kit v4 API send
+
+def load_kit_api_key() -> str:
+    key = os.environ.get("KIT_API_KEY", "").strip()
+    if key:
+        return key
+    secrets_file = Path.home() / ".config" / "archive-secrets.env"
+    if secrets_file.exists():
+        for raw_line in secrets_file.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            if line.startswith("KIT_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
+
+
+def kit_api_request(
+    method: str,
+    path: str,
+    api_key: str,
+    payload: dict | None = None,
+) -> tuple[int, dict]:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {
+        "X-Kit-Api-Key": api_key,
+        "Accept": "application/json",
+        "User-Agent": "AHH-Publisher/1.0",
+    }
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(
+        f"{KIT_API_BASE}/{path.lstrip('/')}",
+        data=data,
+        headers=headers,
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            raw = resp.read().decode("utf-8")
+            return resp.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Kit API {method} /{path} failed (HTTP {exc.code}): {body}") from exc
+
+
+def kit_find_tag_id(api_key: str, tag_name: str) -> int:
+    _st, data = kit_api_request("GET", "tags?per_page=100", api_key)
+    for tag in data.get("tags", []):
+        if str(tag.get("name", "")).strip().lower() == tag_name.strip().lower():
+            return int(tag["id"])
+    available = ", ".join(repr(t.get("name")) for t in data.get("tags", []))
+    raise ValueError(f"Kit tag '{tag_name}' not found (available: {available})")
+
+
+def kit_existing_subjects(api_key: str) -> set[str]:
+    _st, data = kit_api_request("GET", "broadcasts?per_page=100", api_key)
+    return {
+        str(b.get("subject", "")).strip()
+        for b in data.get("broadcasts", [])
+        if b.get("subject")
+    }
+
+
+def format_single_email_html(post: Post) -> tuple[str, str, str]:
+    subject = f"[{SECTION_TITLE}] {post.title}"
+    preview = post.summary or post.title
+    yt_html = (
+        f'<p>Watch the companion video: <a href="https://www.youtube.com/watch?v={html.escape(post.youtube_id)}">'
+        f'https://www.youtube.com/watch?v={html.escape(post.youtube_id)}</a></p>\n'
+        if post.youtube_id
+        else ""
+    )
+    home_url = f"{SITE_URL}/{SECTION_SLUG}/"
+    feed_url = f"{SITE_URL}/{SECTION_SLUG}/feed.xml"
+    body = (
+        f"<p>New post on <strong>{html.escape(SECTION_TITLE)}: {html.escape(SECTION_SUBTITLE)}</strong>:</p>\n"
+        f'<h2><a href="{html.escape(post.html_url)}">{html.escape(post.title)}</a></h2>\n'
+        f"<p><em>{html.escape(post.display_date)}</em></p>\n"
+        f"<p>{html.escape(post.summary)}</p>\n"
+        f"{yt_html}"
+        f'<p><a href="{html.escape(post.html_url)}">Read the full post &rarr;</a></p>\n'
+        f"<hr>\n"
+        f'<p style="font-size: 0.9em; color: #555;">'
+        f'Browse all posts: <a href="{home_url}">{home_url}</a> &middot; '
+        f'<a href="{feed_url}">RSS feed</a></p>\n'
+    )
+    return subject, preview, body
+
+
+def format_catchup_email_html(posts: list[Post]) -> tuple[str, str, str]:
+    noun = "post" if len(posts) == 1 else "posts"
+    subject = f"[{SECTION_TITLE}] {len(posts)} new {noun} ({posts[0].short_date}–{posts[-1].short_date})"
+    preview = ", ".join(p.title for p in posts)
+    if len(preview) > 150:
+        preview = preview[:147].rsplit(" ", 1)[0].rstrip(", ") + "..."
+    items_html: list[str] = []
+    for p in posts:
+        items_html.append(
+            f'<li><strong><a href="{html.escape(p.html_url)}">{html.escape(p.title)}</a></strong> '
+            f"({html.escape(p.short_date)})<br>{html.escape(p.summary)}</li>"
+        )
+    home_url = f"{SITE_URL}/{SECTION_SLUG}/"
+    feed_url = f"{SITE_URL}/{SECTION_SLUG}/feed.xml"
+    body = (
+        f"<p>Quick catch-up for <strong>Every Post</strong> subscribers: automated email notifications "
+        f"for <strong>{html.escape(SECTION_TITLE)}</strong> are now wired up, so future posts will land "
+        f"in your inbox automatically on the morning they publish. Here are the {len(posts)} {noun} "
+        f"published since launch:</p>\n"
+        f"<ul>\n" + "\n".join(items_html) + "\n</ul>\n"
+        f"<hr>\n"
+        f'<p style="font-size: 0.9em; color: #555;">'
+        f'Browse all posts: <a href="{home_url}">{home_url}</a> &middot; '
+        f'<a href="{feed_url}">RSS feed</a></p>\n'
+    )
+    return subject, preview, body
+
+
+def format_monthly_digest_html(year_month: str, month_posts: list[Post]) -> tuple[str, str, str]:
+    y, m = (int(x) for x in year_month.split("-"))
+    month_label = dt.date(y, m, 1).strftime("%B %Y")
+    noun = "post" if len(month_posts) == 1 else "posts"
+    subject = f"[{SECTION_TITLE}] {month_label} Digest ({len(month_posts)} {noun})"
+    preview = f"{len(month_posts)} new {noun} from {SECTION_TITLE} in {month_label}."
+    items_html: list[str] = []
+    for p in month_posts:
+        items_html.append(
+            f'<li><strong><a href="{html.escape(p.html_url)}">{html.escape(p.title)}</a></strong> '
+            f"({html.escape(p.short_date)})<br>{html.escape(p.summary)}</li>"
+        )
+    home_url = f"{SITE_URL}/{SECTION_SLUG}/"
+    feed_url = f"{SITE_URL}/{SECTION_SLUG}/feed.xml"
+    body = (
+        f"<p>Here is everything published on <strong>{html.escape(SECTION_TITLE)}: "
+        f"{html.escape(SECTION_SUBTITLE)}</strong> in {html.escape(month_label)}:</p>\n"
+        f"<ul>\n" + "\n".join(items_html) + "\n</ul>\n"
+        f"<hr>\n"
+        f'<p style="font-size: 0.9em; color: #555;">'
+        f'Full archive: <a href="{home_url}">{home_url}</a> &middot; '
+        f'<a href="{feed_url}">RSS feed</a></p>\n'
+    )
+    return subject, preview, body
+
+
+def cmd_kit_send(args: argparse.Namespace) -> int:
+    posts = load_posts()
+    if not posts:
+        print("No published posts found yet.", file=sys.stderr)
+        return 1
+
+    if args.digest:
+        year_month = args.digest
+        if not re.match(r"^\d{4}-\d{2}$", year_month):
+            print("Error: --digest must be YYYY-MM (e.g. 2026-12).", file=sys.stderr)
+            return 1
+        y, m = (int(x) for x in year_month.split("-"))
+        month_posts = [p for p in posts if p.date.year == y and p.date.month == m]
+        if not month_posts:
+            print(f"No published posts found for {year_month}.", file=sys.stderr)
+            return 1
+        subject, preview, html_body = format_monthly_digest_html(year_month, month_posts)
+        tag_name = args.tag or KIT_MONTHLY_DIGEST_TAG
+    elif args.posts:
+        by_name = {p.filename: p for p in posts}
+        selected: list[Post] = []
+        for raw in args.posts:
+            fname = Path(raw).name
+            if fname not in by_name:
+                print(f"Error: post '{raw}' not found in {POSTS_DIR}", file=sys.stderr)
+                return 1
+            selected.append(by_name[fname])
+        selected.sort(key=lambda p: (p.date, p.slug))
+        subject, preview, html_body = format_catchup_email_html(selected)
+        tag_name = args.tag or KIT_EVERY_POST_TAG
+    else:
+        if args.post:
+            fname = Path(args.post).name
+            matches = [p for p in posts if p.filename == fname]
+            if not matches:
+                print(f"Error: post '{args.post}' not found in {POSTS_DIR}", file=sys.stderr)
+                return 1
+            post = matches[0]
+        else:
+            post = posts[-1]
+        subject, preview, html_body = format_single_email_html(post)
+        tag_name = args.tag or KIT_EVERY_POST_TAG
+
+    if args.draft:
+        send_at = None
+    else:
+        delay = max(1, int(args.delay_minutes))
+        send_dt = dt.datetime.now(tz=dt.timezone.utc) + dt.timedelta(minutes=delay)
+        send_at = send_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    if args.dry_run:
+        print(f"[DRY RUN] Kit Broadcast -> Tag: {tag_name!r}")
+        print(f"  Subject: {subject}")
+        print(f"  Preview: {preview}")
+        print(f"  send_at: {send_at or 'DRAFT (not scheduled)'}")
+        print("\n--- HTML Content ---\n" + html_body)
+        return 0
+
+    api_key = load_kit_api_key()
+    if not api_key:
+        print(
+            "Error: KIT_API_KEY not found in environment or ~/.config/archive-secrets.env.",
+            file=sys.stderr,
+        )
+        return 1
+
+    try:
+        if not args.force:
+            existing = kit_existing_subjects(api_key)
+            if subject.strip() in existing:
+                print(f"Skipping Kit broadcast (already sent/scheduled): {subject}")
+                return 0
+        tag_id = kit_find_tag_id(api_key, tag_name)
+        payload = {
+            "subject": subject,
+            "content": html_body,
+            "preview_text": preview,
+            "public": False,
+            "send_at": send_at,
+            "subscriber_filter": [
+                {"all": [{"type": "tag", "ids": [tag_id]}], "any": None, "none": None}
+            ],
+        }
+        status, resp = kit_api_request("POST", "broadcasts", api_key, payload)
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    b = resp.get("broadcast", {})
+    mode = "Saved DRAFT" if args.draft else f"Scheduled for {b.get('send_at', send_at)}"
+    print(f"Kit Broadcast {mode} (HTTP {status}, id={b.get('id')}, tag={tag_name!r} [{tag_id}]): {subject}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Build and manage Autonomous History Hacks."
@@ -1556,6 +1806,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Publish any posts in _scheduled/ whose date is today or earlier (used by daily GitHub Action)",
     )
     p_due.add_argument("--today", help="Override today's date YYYY-MM-DD (for testing)")
+    p_due.add_argument(
+        "--write-published-list",
+        help="Optional file path to write newly published post filenames (one per line)",
+    )
 
     p_prev = sub.add_parser(
         "preview",
@@ -1593,6 +1847,19 @@ def main(argv: list[str] | None = None) -> int:
     p_dig.add_argument("month", nargs="?", help="Month in YYYY-MM (default: current month)")
     p_dig.add_argument("--out", help="Optional directory to write digest markdown file")
 
+    p_kit = sub.add_parser(
+        "kit-send",
+        help="Create or schedule a Kit v4 email broadcast filtered by subscriber tag",
+    )
+    p_kit.add_argument("--post", help="Single post filename to announce (default: newest post)")
+    p_kit.add_argument("--posts", nargs="+", help="Multiple post filenames for a single catch-up broadcast")
+    p_kit.add_argument("--digest", help="Send monthly digest for YYYY-MM (defaults to Monthly Digest tag)")
+    p_kit.add_argument("--tag", help="Override Kit tag name (default: 'Every Post' or 'Monthly Digest')")
+    p_kit.add_argument("--delay-minutes", type=int, default=5, help="Minutes from now to schedule send (default: 5)")
+    p_kit.add_argument("--draft", action="store_true", help="Save as a Kit draft without scheduling")
+    p_kit.add_argument("--dry-run", action="store_true", help="Print payload without calling Kit API")
+    p_kit.add_argument("--force", action="store_true", help="Send even if a broadcast with the same subject exists")
+
     args = parser.parse_args(argv)
     cmd = args.cmd or "build"
     handlers = {
@@ -1610,6 +1877,7 @@ def main(argv: list[str] | None = None) -> int:
         "publish-batch": cmd_publish_batch,
         "email": cmd_email,
         "digest": cmd_digest,
+        "kit-send": cmd_kit_send,
     }
     return handlers[cmd](args)
 
