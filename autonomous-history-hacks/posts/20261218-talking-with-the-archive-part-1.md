@@ -23,5 +23,6 @@ With the MCP server registered and locked down, I was ready to switch from Gemin
 ---
 
 Previous: [The Hall-Mills Double Murder (1922), Part 2](20261217-the-hall-mills-double-murder-1922-part-2.md)  
+Next: [Talking with the Archive, Part 2](20261219-talking-with-the-archive-part-2.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

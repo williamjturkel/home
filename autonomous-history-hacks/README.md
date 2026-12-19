@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 19 &middot; **[Talking with the Archive, Part 2](posts/20261219-talking-with-the-archive-part-2.md)**  
+  Putting historical-archive-query to work on a lightweight model (Gemini 4 Hydrogen, low effort) across the Julia Wallace collection: co-occurrence lookups, witness contradictions, source-grounded timelines, and one-keystroke verification down to the original 1931 archival scans.
 * Dec 18 &middot; **[Talking with the Archive, Part 1](posts/20261218-talking-with-the-archive-part-1.md)**  
   Building historical-archive-query with Gemini 4 Neon (high effort): a zero-dependency SQLite FTS5 tool suite and MCP server that lets lightweight models hold strictly source-grounded conversations over million-word collections without ever conflating separate cases.
 * Dec 17 &middot; **[The Hall-Mills Double Murder (1922), Part 2](posts/20261217-the-hall-mills-double-murder-1922-part-2.md)**  
