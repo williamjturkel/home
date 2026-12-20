@@ -19,7 +19,14 @@ Three design decisions in that plan stood out right away:
 
 I saved my Gemini API key in a gitignored local config file (`~/.config/archive-secrets.env`), approved all three phases for both collections, and let Gemini run. Phase C upgraded all 188 low-confidence Hall-Mills documents (including upside-down and handwritten 1922 depositions) with no fallbacks, dropping `ocr-needed.json` to zero and bringing the collection to 995,603 searchable words with no validation errors. Phase A embedded all 2,404 Julia Wallace passages and 3,262 Hall-Mills passages in under a minute each. Phase B extracted 7,917 quote-verified claims across 359 canonical entities (1,590 aliases) for Julia Wallace and 6,751 quote-verified claims across 702 canonical entities (2,738 aliases) for Hall-Mills, expanded the MCP server to 13 tools, and added an interactive Knowledge Graph tab directly into the offline browser.
 
-[![Interactive Knowledge Graph Network Map in the Julia Wallace Explorer v2.0](selected/01-jw-interactive-network-map-thumb.png)](selected/01-jw-interactive-network-map.png)  
+[![Interactive Knowledge Graph Network Map in the Julia Wallace Explorer v2.0](../images/20261220-knowledge-graphs-semantic-search-and-factoids-part-1-01-jw-interactive-network-map-thumb.png)](../images/20261220-knowledge-graphs-semantic-search-and-factoids-part-1-01-jw-interactive-network-map.png)  
 _The offline Interactive Network Map in the Julia Wallace Explorer, built directly from quote-verified SQLite knowledge-graph tables with no server required. Click for full size._
 
 What really caught my eye in that planning artifact, though, wasn't the pricing table or the SQLite schema. It was Gemini's unsolicited warning *against* building a conventional knowledge graph at all, and the structured representation it proposed instead.
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [Talking with the Archive, Part 2](20261219-talking-with-the-archive-part-2.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->

@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>Knowledge Graphs, Semantic Search, and Factoids, Part 1</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Knowledge Graphs</category>
+      <category>Semantic Search</category>
+      <category>SQLite</category>
+      <description>Using Antigravity&#x27;s /plan mode with Gemini 4 Neon (high effort) to weigh the cost and utility of adding hybrid semantic search, targeted vision OCR, and a quote-verified knowledge graph to both historical collections inside a single portable SQLite file.</description>
+    </item>
     <item>
       <title>Talking with the Archive, Part 2</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261219-talking-with-the-archive-part-2.html</link>

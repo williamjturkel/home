@@ -36,5 +36,6 @@ What makes this workflow so satisfying (and so teachable) is the division of lab
 ---
 
 Previous: [Talking with the Archive, Part 1](20261218-talking-with-the-archive-part-1.md)  
+Next: [Knowledge Graphs, Semantic Search, and Factoids, Part 1](20261220-knowledge-graphs-semantic-search-and-factoids-part-1.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->
