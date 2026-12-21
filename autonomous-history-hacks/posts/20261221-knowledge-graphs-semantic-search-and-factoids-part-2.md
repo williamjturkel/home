@@ -33,10 +33,17 @@ Historians who have spent time in digital humanities will recognize this data mo
 
 A factoid serves as a nexus connecting a source document, one or more people, and whatever roles, events, places, or relationships that source asserts. It does not force premature consensus when sources disagree. If four documents affirm that William Herbert Wallace visited 25 Menlove Gardens East and four deny it, the database does not pick a winner or overwrite one claim with another. It holds both sides next to each other, tagged with speaker, source type (`sworn testimony`, `official record`, `defense file`, `press report`, `rumor or hearsay`), polarity (`affirmed`, `denied`, `uncertain`), and a link back to the original document.
 
-[![Side-by-side polarity disagreement on whether William Herbert Wallace visited 25 Menlove Gardens East](selected/01-affirmed-vs-denied-menlove-thumb.png)](selected/01-affirmed-vs-denied-menlove.png)  
+[![Side-by-side polarity disagreement on whether William Herbert Wallace visited 25 Menlove Gardens East](../images/20261221-knowledge-graphs-semantic-search-and-factoids-part-2-01-affirmed-vs-denied-menlove-thumb.png)](../images/20261221-knowledge-graphs-semantic-search-and-factoids-part-2-01-affirmed-vs-denied-menlove.png)  
 _Contradictory factoids held side by side in the Julia Wallace Explorer: four sources affirming and four denying that William Herbert Wallace visited 25 Menlove Gardens East, each tied to a speaker and verbatim quote. Click for full size._
 
-[![Filtering verified claims by epistemic type Rumor / Hearsay in the Julia Wallace Explorer](selected/02-rumor-hearsay-filter-thumb.png)](selected/02-rumor-hearsay-filter.png)  
+[![Filtering verified claims by epistemic type Rumor / Hearsay in the Julia Wallace Explorer](../images/20261221-knowledge-graphs-semantic-search-and-factoids-part-2-02-rumor-hearsay-filter-thumb.png)](../images/20261221-knowledge-graphs-semantic-search-and-factoids-part-2-02-rumor-hearsay-filter.png)  
 _Filtering claims by epistemic type (`Rumor / Hearsay`) keeps neighborhood gossip and later secondhand stories separate from 1931 sworn testimony. Click for full size._
 
 Seeing an AI agent independently land on the KCL factoid model when asked to structure contested historical evidence is worth pausing over. For thirty years, hand-encoding factoids across a corpus meant years of grant-funded editorial work by a team of specialists. Here we extracted 14,668 quote-verified factoids across two million-word collections in an afternoon for a couple of dollars. (They still call for a historian's judgment, of course: a machine can separate sworn testimony from hearsay, and line up contradictions side by side, but the final interpretation remains our job.)
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [Knowledge Graphs, Semantic Search, and Factoids, Part 1](20261220-knowledge-graphs-semantic-search-and-factoids-part-1.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->

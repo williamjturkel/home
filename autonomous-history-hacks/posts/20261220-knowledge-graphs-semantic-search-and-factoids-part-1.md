@@ -28,5 +28,6 @@ What really caught my eye in that planning artifact, though, wasn't the pricing 
 ---
 
 Previous: [Talking with the Archive, Part 2](20261219-talking-with-the-archive-part-2.md)  
+Next: [Knowledge Graphs, Semantic Search, and Factoids, Part 2](20261221-knowledge-graphs-semantic-search-and-factoids-part-2.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

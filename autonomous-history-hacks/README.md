@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 21 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 2](posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.md)**  
+  A methodological digression on Gemini 4 Neon's proposal for reified, speaker-attributed claims in contested historical archives, and how it converges with King's College London's model of prosopographical factoids.
 * Dec 20 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 1](posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.md)**  
   Using Antigravity's /plan mode with Gemini 4 Neon (high effort) to weigh the cost and utility of adding hybrid semantic search, targeted vision OCR, and a quote-verified knowledge graph to both historical collections inside a single portable SQLite file.
 * Dec 19 &middot; **[Talking with the Archive, Part 2](posts/20261219-talking-with-the-archive-part-2.md)**  
