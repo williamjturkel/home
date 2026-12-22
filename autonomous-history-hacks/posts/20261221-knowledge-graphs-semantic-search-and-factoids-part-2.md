@@ -45,5 +45,6 @@ Seeing an AI agent independently land on the KCL factoid model when asked to str
 ---
 
 Previous: [Knowledge Graphs, Semantic Search, and Factoids, Part 1](20261220-knowledge-graphs-semantic-search-and-factoids-part-1.md)  
+Next: [Knowledge Graphs, Semantic Search, and Factoids, Part 3](20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 22 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 3](posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)**  
+  Putting the upgraded Explorer v2.1 to work in two environments: offline knowledge graph, path finder, and historical synonyms on a zero-install Chromebook fallback, versus live neural hybrid search on Linux.
 * Dec 21 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 2](posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.md)**  
   A methodological digression on Gemini 4 Neon's proposal for reified, speaker-attributed claims in contested historical archives, and how it converges with King's College London's model of prosopographical factoids.
 * Dec 20 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 1](posts/20261220-knowledge-graphs-semantic-search-and-factoids-part-1.md)**  

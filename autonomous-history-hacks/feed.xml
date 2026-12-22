@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>Knowledge Graphs, Semantic Search, and Factoids, Part 3</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.html</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Knowledge Graphs</category>
+      <category>Semantic Search</category>
+      <category>Julia Wallace</category>
+      <description>Putting the upgraded Explorer v2.1 to work in two environments: offline knowledge graph, path finder, and historical synonyms on a zero-install Chromebook fallback, versus live neural hybrid search on Linux.</description>
+    </item>
     <item>
       <title>Knowledge Graphs, Semantic Search, and Factoids, Part 2</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.html</link>
