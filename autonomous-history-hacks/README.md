@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 23 &middot; **[Your Agent Can Read This Too](posts/20261223-your-agent-can-read-this-too.md)**  
+  Why Autonomous History Hacks moves faster than Digital History Hacks, how readers can hand these posts directly to their own AI agents to build research infrastructure, and why students and underpaid graduate researchers cannot afford to pretend AI does not exist.
 * Dec 22 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 3](posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)**  
   Putting the upgraded Explorer v2.1 to work in two environments: offline knowledge graph, path finder, and historical synonyms on a zero-install Chromebook fallback, versus live neural hybrid search on Linux.
 * Dec 21 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 2](posts/20261221-knowledge-graphs-semantic-search-and-factoids-part-2.md)**  

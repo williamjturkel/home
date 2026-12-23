@@ -36,5 +36,6 @@ Both environments open the same folder and the same `index.html`. Students get t
 ---
 
 Previous: [Knowledge Graphs, Semantic Search, and Factoids, Part 2](20261221-knowledge-graphs-semantic-search-and-factoids-part-2.md)  
+Next: [Your Agent Can Read This Too](20261223-your-agent-can-read-this-too.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

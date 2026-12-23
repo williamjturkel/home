@@ -16,3 +16,10 @@ A good part of my career has gone into developing computational methods for the 
 Colleagues often invoke academic freedom to justify steering clear of AI, and I respect that choice. The fact of the matter (at my university, at least) is that academic freedom is a right that only faculty have. Students do what faculty tell them to do, and staff follow the dictates of the administration. A vanishingly small proportion of my undergraduate students will go on to jobs with academic freedom. Even the large majority of graduate students (four in five, or five in six) will not end up in faculty positions. Given that, I cannot in good conscience ask students to pretend that AI does not exist for four years while their competitors learn the tools they will need to succeed.
 
 For graduate students there is another reality to reckon with. In Canada, most graduate stipends sit below the poverty line across the humanities, social sciences, and STEM, even as universities tighten the pressure to finish a doctorate in four years. The preceding posts showed how to build research infrastructure for a digital source collection large enough to support a master's thesis, in a few afternoons, on a CAD $30 per month Gemini subscription. (In future posts I will show how I am scaling similar infrastructure across billions of words of sources.) If you are a graduate student working gig jobs to feed yourself and your family, facing an institution pressuring you to finish your thesis, and answering to an advisor who thinks it is virtuous to write your notes on 3x5 cards, it might be time to consider your options.
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [Knowledge Graphs, Semantic Search, and Factoids, Part 3](20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->

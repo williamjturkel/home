@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>Your Agent Can Read This Too</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261223-your-agent-can-read-this-too.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261223-your-agent-can-read-this-too.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>Archives</category>
+      <category>Pedagogy</category>
+      <category>Graduate School</category>
+      <category>Methodology</category>
+      <description>Why Autonomous History Hacks moves faster than Digital History Hacks, how readers can hand these posts directly to their own AI agents to build research infrastructure, and why students and underpaid graduate researchers cannot afford to pretend AI does not exist.</description>
+    </item>
     <item>
       <title>Knowledge Graphs, Semantic Search, and Factoids, Part 3</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.html</link>
