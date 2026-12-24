@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 24 &middot; **[Simulating Historical Processes, Part 1](posts/20261224-simulating-historical-processes-part-1.md)**  
+  Why historians struggle to shed hindsight, how Arthur Danto's Ideal Chronicler frames the impossibility of un-knowing the future, and why epistemically bounded AI agents offer a way to study past choices inside an open future.
 * Dec 23 &middot; **[Your Agent Can Read This Too](posts/20261223-your-agent-can-read-this-too.md)**  
   Why Autonomous History Hacks moves faster than Digital History Hacks, how readers can hand these posts directly to their own AI agents to build research infrastructure, and why students and underpaid graduate researchers cannot afford to pretend AI does not exist.
 * Dec 22 &middot; **[Knowledge Graphs, Semantic Search, and Factoids, Part 3](posts/20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)**  

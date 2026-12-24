@@ -21,5 +21,6 @@ For graduate students there is another reality to reckon with. In Canada, most g
 ---
 
 Previous: [Knowledge Graphs, Semantic Search, and Factoids, Part 3](20261222-knowledge-graphs-semantic-search-and-factoids-part-3.md)  
+Next: [Simulating Historical Processes, Part 1](20261224-simulating-historical-processes-part-1.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

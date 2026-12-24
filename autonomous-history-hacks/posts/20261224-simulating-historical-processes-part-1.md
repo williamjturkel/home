@@ -18,3 +18,10 @@ Danto also noticed the converse problem, which is the one that interests me here
 Phenomenology and conceptual history show how much hindsight flattens out. Drawing on Edmund Husserl and Alfred Schutz (*The Phenomenology of the Social World*, 1967), David Carr argues in *Experience and History* (2014) that lived action is always oriented forward, projecting intended deeds into the future perfect ("I will have done this") so that the agent views the present "as if looking back from a point in the future not yet realized." In *Futures Past* (trans. Keith Tribe, 2004), Reinhart Koselleck traced how modernity widened the gap between the 'space of experience' and the 'horizon of expectation' until "what happens is always more or less than what is contained by the given conditions." Columbus did not know he was discovering America, and anyone watching Martin Luther nail his theses to the church door in Wittenberg had no idea he was launching the Reformation. Calling what Ferguson termed the historian's "uncertainty principle" to mind, hindsight inevitably distorts the evidence it selects, smoothing away the friction, false leads, and bewilderment that made decisions hard in the first place.
 
 That brings me to the wager behind this series of posts. Human scholars cannot un-know the future, no matter how disciplined we try to be. Epistemically bounded AI agents, however, give us a way to operationalize Danto's impossible thought experiment: deliberating observers barred from knowing what comes next, yet accountable to the historical record up to the moment of decision.
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [Your Agent Can Read This Too](20261223-your-agent-can-read-this-too.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->
