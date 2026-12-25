@@ -6,9 +6,22 @@
     <atom:link href="https://williamjturkel.net/autonomous-history-hacks/feed.xml" rel="self" type="application/rss+xml" />
     <description>AI methods for the infinite archive, by William J. Turkel.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 -0500</lastBuildDate>
     <managingEditor>william.j.turkel@gmail.com (William J. Turkel)</managingEditor>
 
+    <item>
+      <title>Simulating Historical Processes, Part 2</title>
+      <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261225-simulating-historical-processes-part-2.html</link>
+      <guid isPermaLink="true">https://williamjturkel.net/autonomous-history-hacks/posts/20261225-simulating-historical-processes-part-2.html</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 -0500</pubDate>
+      <author>william.j.turkel@gmail.com (William J. Turkel)</author>
+      <category>AI</category>
+      <category>History &amp; Theory</category>
+      <category>Counterfactuals</category>
+      <category>Simulation</category>
+      <category>Historical Games</category>
+      <description>From counterfactual thought experiments and Noël Bonneuil&#x27;s viability theory to procedural rhetoric and Historical Problem Spaces: how historians and game designers already think in families of processes.</description>
+    </item>
     <item>
       <title>Simulating Historical Processes, Part 1</title>
       <link>https://williamjturkel.net/autonomous-history-hacks/posts/20261224-simulating-historical-processes-part-1.html</link>

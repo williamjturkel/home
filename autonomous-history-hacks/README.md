@@ -16,6 +16,8 @@ Get new posts by email (choose every post or a monthly digest, unsubscribe anyti
 
 ### 2026
 
+* Dec 25 &middot; **[Simulating Historical Processes, Part 2](posts/20261225-simulating-historical-processes-part-2.md)**  
+  From counterfactual thought experiments and Noël Bonneuil's viability theory to procedural rhetoric and Historical Problem Spaces: how historians and game designers already think in families of processes.
 * Dec 24 &middot; **[Simulating Historical Processes, Part 1](posts/20261224-simulating-historical-processes-part-1.md)**  
   Why historians struggle to shed hindsight, how Arthur Danto's Ideal Chronicler frames the impossibility of un-knowing the future, and why epistemically bounded AI agents offer a way to study past choices inside an open future.
 * Dec 23 &middot; **[Your Agent Can Read This Too](posts/20261223-your-agent-can-read-this-too.md)**  

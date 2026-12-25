@@ -23,5 +23,6 @@ That brings me to the wager behind this series of posts. Human scholars cannot u
 ---
 
 Previous: [Your Agent Can Read This Too](20261223-your-agent-can-read-this-too.md)  
+Next: [Simulating Historical Processes, Part 2](20261225-simulating-historical-processes-part-2.md)  
 [Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
 <!-- ahh:nav:end -->

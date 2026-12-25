@@ -18,3 +18,10 @@ Long before generative AI, historical wargames and strategy games gave us an int
 Historian Jeremiah McCall built on this with his Historical Problem Space framework ("Teaching History With Digital Historical Games," *Simulation & Gaming* 47, no. 4, 2016; "The Historical Problem Space Framework," *Game Studies* 20, no. 3, 2020), pointing out how replayability turns a game into a laboratory: "Games allow multiple playthroughs with the promise that different choices will lead to different outcomes. In this way they become lab-like, allowing players to explore historical contingency." Nor does any of this demand photorealistic graphics. As Tamika Glouftsis showed in "Implicated Gaming" (*History and Theory* 61, 2022) through Lucas Pope's 2013 game *Papers, Please*, stripping away visual spectacle can sharpen systemic and ethical reflection. Putting a player behind a border inspector's desk with shifting regulations, a ticking clock, and a family to feed turns static labels like 'bystander' or 'complicit actor' into pressurized choices.
 
 Games showed that historical contingency can be explored by running processes rather than only narrating outcomes. The catch has always been how rigid hand-coded game rules have to be, which is where language models change the picture.
+
+<!-- ahh:nav:start -->
+---
+
+Previous: [Simulating Historical Processes, Part 1](20261224-simulating-historical-processes-part-1.md)  
+[Back to Autonomous History Hacks](../README.md) &middot; [Subscribe by email](../README.md#subscribe) &middot; [RSS feed](../feed.xml)
+<!-- ahh:nav:end -->
