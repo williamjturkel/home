@@ -5,3 +5,4 @@ I'm a Professor of History at [The University of Western Ontario](https://histor
 - [WorldCat Identities](http://worldcat.org/identities/lccn-nb2007016542/)
 - [ORCID](https://orcid.org/0000-0003-4734-9894)
 - [OpenAlex](https://openalex.org/authors/a5035138679)
+- [Signing key](./signing-key.md) ([raw .pub](./signing-key.pub))
